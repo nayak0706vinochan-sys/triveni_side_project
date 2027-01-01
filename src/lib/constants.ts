@@ -20,6 +20,15 @@ export const ROUTES = {
   payments: '/payments',
 } as const;
 
+export const APPROVERS = [
+  'HOD',
+  'CO',
+] as const;
+
+export type Approver = (typeof APPROVERS)[number];
+
+// Receptionist scope (v2): one receptionist for now; branch scoping pending final confirmation.
+
 export const PAYMENT_STATUSES = [
   'Pending',
   'Done',
@@ -36,7 +45,7 @@ export const UI_COPY = {
   },
   financeActions: {
     paymentDone: 'Payment Done',
-    rejected: 'Rejected',
+    rejected: 'Rejected', // requires mandatory reason in Finance modal
     cancel: 'Cancel',
   },
 } as const;
